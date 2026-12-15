@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan CBT Obgin</title>
-<meta name="claude:search" content="Bank latihan soal pilihan ganda obstetri dan ginekologi dari 15 sitting UNAS 2023–2026, dengan mode flashcard, latihan per topik, dan simulasi ujian berwaktu. Setiap soal menampilkan kunci dari file sumber atau tanda bila kunci adalah inferensi. Mirip aplikasi qbank untuk ujian kedokteran.">
+<meta name="claude:search" content="Bank latihan soal pilihan ganda obstetri dan ginekologi dari 15 sitting UNAS 2023–2026 dan file Kompilasi UNAS, dengan mode flashcard, latihan per topik, dan simulasi ujian berwaktu. Setiap soal menampilkan kunci dari file sumber atau tanda bila kunci adalah inferensi. Mirip aplikasi qbank untuk ujian kedokteran.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -164,11 +164,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <section class="view" id="v-tentang" hidden>
  <h2>Dari mana soal dan kuncinya</h2>
  <div class="legend">
-  <p>Soal diambil apa adanya dari file di Google Drive Anda: UNAS Juli 2024 (Kolegium), Oktober 2024, Juli 2025, Januari 2026, Mei 2026 (Kesepakatan Tokyo Hub), Juli 2026 (Soal UKN Juli 2026 dan file Kesepakatan), Oktober 2026 (UKN CBT dan file Kesepakatan), serta Kumpulan 2025–2026 Kesepakatan Bajawa. Tambahan dari folder KOLIBRI goes to UNAS: file Jawaban INH untuk Januari, Mei, Juli dan Oktober 2023; Januari, Mei, Juli dan Oktober 2024; Januari, April–Juli dan Oktober 2025; Mei dan Juli 2026. Soal yang sama di beberapa sitting digabung menjadi satu kartu; label sitting di kartu menunjukkan di mana saja soal itu muncul.</p>
+  <p>Soal diambil apa adanya dari file di Google Drive Anda: UNAS Juli 2024 (Kolegium), Oktober 2024, Juli 2025, Januari 2026, Mei 2026 (Kesepakatan Tokyo Hub), Juli 2026 (Soal UKN Juli 2026 dan file Kesepakatan), Oktober 2026 (UKN CBT dan file Kesepakatan), serta Kumpulan 2025–2026 Kesepakatan Bajawa. Tambahan dari folder KOLIBRI goes to UNAS: file Jawaban INH untuk Januari, Mei, Juli dan Oktober 2023; Januari, Mei, Juli dan Oktober 2024; Januari, April–Juli dan Oktober 2025; Mei dan Juli 2026. Update Desember 2026: file KOMPILASI UNAS ALL (kunci Dok Iwa, kunci Kesepakatan termasuk FIX Oktober 2026, rujukan Williams/Blueprints) beserta gambar-gambarnya. Soal yang sama di beberapa sitting digabung menjadi satu kartu; label sitting di kartu menunjukkan di mana saja soal itu muncul.</p>
   <div class="box src"><h4>Kunci dari file sumber</h4>Opsi yang ditandai (highlight) di file. Bila soal muncul di beberapa sitting, yang dipakai adalah kunci dari sitting paling baru yang menandai satu opsi; nama sumbernya tertulis di kartu.</div>
   <div class="box var"><h4>Kunci berbeda antar sumber</h4>File yang berbeda menandai opsi berbeda. Kartu menampilkan semua versinya supaya Anda bisa memutuskan sendiri.</div>
-  <div class="box inf"><h4>Inferensi Claude</h4>Tidak ada kunci di file. Semuanya soal baru Oktober 2026: file Kesepakatan Oktober 2026 terlalu besar untuk diunduh sehingga hanya teksnya yang terbaca, tanpa highlight, dan folder tambahan belum memuat kunci Oktober 2026. Jawaban ini dari pedoman (ACOG, RCOG, ESHRE, FIGO, NICE) dan bukan kesepakatan forum. Cocokkan dengan kunci kesepakatan bila Anda punya.</div>
-  <div class="box note"><h4>Catatan di file sumber</h4>Komentar yang tertulis di file (misalnya "jawaban pembuat soal", rujukan buku) dipindahkan dari teks opsi ke kotak ini supaya soal tetap bersih.</div>
+  <div class="box inf"><h4>Inferensi Claude</h4>Tidak ada kunci di file mana pun. Tinggal 4 soal Oktober 2026; sebagian besar inferensi sebelumnya sudah diganti kunci kesepakatan dari file Kompilasi, dan catatan di kartu menyebut apakah inferensi lama sama atau berbeda. Jawaban ini dari pedoman (ACOG, RCOG, ESHRE, FIGO, NICE) dan bukan kesepakatan forum. Cocokkan dengan kunci kesepakatan bila Anda punya.</div>
+  <div class="box note"><h4>Catatan / penandaan belum terkonfirmasi</h4>Opsi yang ditandai di file Kompilasi sebagai "belum terkonfirmasi" juga masuk jenis ini. Komentar yang tertulis di file (misalnya "jawaban pembuat soal", rujukan buku) dipindahkan dari teks opsi ke kotak ini supaya soal tetap bersih.</div>
   <p>Keterbatasan: Januari 2023 hanya terbaca 68 soal karena halaman awal file-nya tidak bernomor. Gambar hanya tersedia bila file sumbernya bisa diunduh; beberapa soal bergambar dari PDF tidak menyertakan gambarnya dan ditandai di kartu. Pemetaan topik dilakukan manual per soal (soal 2023–2025 tambahan dipetakan otomatis lalu dikoreksi), tetapi satu soal hanya masuk ke satu topik. Riwayat jawaban disimpan di browser ini saja.</p>
   <table><thead><tr><th>Sitting</th><th>Soal terbaca</th><th>Sudah pernah keluar di sitting sebelumnya</th></tr></thead><tbody id="sitTable"></tbody></table>
  </div>
@@ -357,9 +357,9 @@ document.addEventListener('keydown',e=>{
 
 fetch('data.json').then(r=>r.json()).then(d=>{
  DB=d;Q=d.q;TOP=d.topics;IMG=d.img;
- $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa`;
+ $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa + Kompilasi`;
  $('#fTopic').innerHTML='<option value="">Semua topik</option>'+d.stats.map(x=>`<option value="${esc(x.t)}">${esc(x.name)} (${x.u})</option>`).join('');
- const sits=Object.keys(d.sittings).concat(['Kumpulan 2025–2026']);
+ const sits=Object.keys(d.sittings).concat(['Kumpulan 2025–2026','Bimbingan/latihan (Kompilasi)']);
  $('#fSit').innerHTML='<option value="">Semua sitting</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');
  $('#sitTable').innerHTML=Object.entries(d.sittings).map(([s,[n,r]])=>`<tr><td>${esc(s)}</td><td>${n}</td><td>${s==='UNAS Jan 2023'?'(sitting paling awal di bank ini)':r+' ('+Math.round(r/n*100)+'%)'}</td></tr>`).join('');
  try{const f=JSON.parse(sessionStorage.getItem(SK+'.f')||'null');if(f){$('#fTopic').value=f.t;$('#fSit').value=f.s;$('#fKey').value=f.k;$('#fStat').value=f.stt;$('#fHy').checked=f.hy;$('#fSearch').value=f.qq}}catch(e){}

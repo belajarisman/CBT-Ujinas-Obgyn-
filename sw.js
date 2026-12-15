@@ -1,6 +1,6 @@
 // Simpan halaman dan bank soal supaya tetap bisa dipakai tanpa internet.
 // Naikkan angka versi setiap kali index.html atau data.json diganti.
-const CACHE = 'cbt-obgin-v1';
+const CACHE = 'cbt-obgin-v2';
 const FILES = ['./', 'index.html', 'data.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
