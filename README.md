@@ -1,6 +1,6 @@
 # Latihan CBT Obgin
 
-Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 498 soal unik dari 15 sitting (Januari 2023 sampai Oktober 2026) dan Kumpulan Bajawa 2025–2026.
+Bank latihan soal pilihan ganda untuk CBT PPDS Obstetri dan Ginekologi. Isinya 498 soal unik.
 
 Fiturnya:
 - latihan per topik dan sitting, dengan mode flashcard;
