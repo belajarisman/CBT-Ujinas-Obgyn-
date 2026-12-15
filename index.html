@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan CBT Obgin</title>
+<meta name="claude:search" content="Bank latihan soal pilihan ganda obstetri dan ginekologi dari 15 sitting UNAS 2023–2026, dengan mode flashcard, latihan per topik, dan simulasi ujian berwaktu. Setiap soal menampilkan kunci dari file sumber atau tanda bila kunci adalah inferensi. Mirip aplikasi qbank untuk ujian kedokteran.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#3a1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7f5,#1b0c13);--card:light-dark(#ffffff,#2a141e);--ink:light-dark(#2b0d1b,#f7e8ee);--mute:light-dark(#7a5563,#c5a3b1);
+--line:light-dark(#efd9df,#4a2534);--acc:light-dark(#c8235a,#ff6b98);--accbg:light-dark(#fde3ec,#4a1a2c);
+--ok:light-dark(#11795a,#5fd6ab);--okbg:light-dark(#dcf5ea,#103b2d);--bad:light-dark(#b42318,#ff8a7a);--badbg:light-dark(#fde4e1,#4a1a16);
+--warn:light-dark(#8a5300,#ffc46b);--warnbg:light-dark(#fff1d6,#3d2a0c);--band:light-dark(#2b0d1b,#120609);--bandink:#fff2f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:var(--bandink);padding:18px max(4vw,16px) 0}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{color:#e9b9c9;font-size:15px}
+nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
+nav a{flex:none;color:#f3cfdb;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 60px}
+.view[hidden]{display:none}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+@media(min-width:861px){aside{position:sticky;top:12px}}
+label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:4px}
+select,input[type=number],input[type=search]{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.count{font-size:14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-size:13px}
+.tag{background:var(--accbg);color:var(--acc);border-radius:999px;padding:3px 10px;font-weight:700}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.freq{font-weight:700;color:var(--ink)}
+.stem{font-size:17px;white-space:pre-line;margin:0 0 14px}
+.stem+img,.qimg{display:block;max-width:100%;max-height:380px;border-radius:12px;margin:0 0 14px;border:1px solid var(--line)}
+.noimg{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:48px}
+.opt b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.pick{border-color:var(--acc);background:var(--accbg)}
+.opt:disabled{cursor:default;color:inherit}
+.rev{margin-top:16px;display:grid;gap:10px}
+.box{border-radius:14px;padding:12px 14px;font-size:15px}
+.box.src{background:var(--okbg)}
+.box.inf{background:var(--warnbg);border:1.5px dashed var(--warn)}
+.box.var{background:var(--accbg)}
+.box.note{border:1px solid var(--line)}
+.box h4{margin:0 0 4px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
+.bar .grp{display:flex;gap:8px;flex-wrap:wrap}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.trow{grid-template-columns:minmax(0,1fr) auto}.trow .bars{grid-column:1/-1;grid-row:2}}
+.trow .nm{font-weight:700}
+.trow .sm{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:4px}
+.hb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.hb span{display:block;height:12px;border-radius:4px;background:var(--acc)}
+.hb span.p{background:var(--ok)}
+.plan{border:1px solid var(--line,#e6d6dc);border-radius:16px;padding:14px 16px;margin:6px 0 18px;max-width:75ch}
+.plan h3{margin:0 0 4px;font-size:17px}.plan p{margin:4px 0;font-size:15px}.plan .pbar{height:8px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:8px 0 2px}.plan .pbar i{display:block;height:100%;background:#2f8f6b}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 32px;margin:6px 0 18px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--ink)}
+.kpi{font-size:14px;color:var(--mute)}
+h2{font-size:26px;line-height:1.1;margin:0 0 8px}
+p.lead{max-width:70ch;color:var(--mute);margin:0 0 14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
+.navgrid{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.navgrid button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.navgrid button.ans{background:var(--accbg);border-color:var(--acc)}
+.navgrid button.cur{outline:2px solid var(--acc)}
+.navgrid button.okb{background:var(--okbg);border-color:var(--ok)}.navgrid button.badb{background:var(--badbg);border-color:var(--bad)}
+.legend{display:grid;gap:10px;max-width:75ch}
+.kbd{font-size:13px;color:var(--mute);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.opt,.btn{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hrow"><h1>Latihan CBT Obgin</h1><div class="sub" id="hsub">Memuat bank soal…</div></div>
+ <nav id="nav">
+  <a href="#latihan">Latihan</a><a href="#topik">Peta topik</a><a href="#simulasi">Simulasi ujian</a><a href="#tentang">Sumber &amp; tanda kunci</a>
+ </nav>
+</header>
+<main>
+<section class="view" id="v-latihan">
+ <div class="grid">
+  <aside>
+   <label for="fTopic">Topik<select id="fTopic"></select></label>
+   <label for="fSit">Sitting<select id="fSit"></select></label>
+   <label for="fKey">Jenis kunci<select id="fKey">
+     <option value="">Semua</option><option value="source">Kunci dari file sumber</option><option value="var">Kunci berbeda antar sumber</option><option value="inferred">Inferensi Claude</option></select></label>
+   <label for="fStat">Status saya<select id="fStat">
+     <option value="">Semua</option><option value="new">Belum dikerjakan</option><option value="wrong">Pernah salah</option><option value="bm">Ditandai</option></select></label>
+   <label class="chk"><input type="checkbox" id="fHy"> Hanya soal berulang (≥3 sitting)</label>
+   <label class="chk"><input type="checkbox" id="fShuf"> Acak urutan</label>
+   <label class="chk"><input type="checkbox" id="fFlash"> Mode flashcard (lihat jawaban tanpa memilih)</label>
+   <label for="fSearch">Cari kata<input type="search" id="fSearch" placeholder="mis. TTTS, RMI, letrozole"></label>
+   <div class="count" id="fCount"></div>
+   <div><div class="count" id="pText"></div><div class="prog"><i id="pBar" style="width:0"></i></div></div>
+   <button class="btn" id="resetBtn" type="button">Hapus riwayat jawaban</button>
+  </aside>
+  <div>
+   <div class="card" id="qcard"><div class="empty">Memuat…</div></div>
+   <div class="kbd">Pintasan: A–E atau 1–5 untuk memilih, spasi untuk lihat jawaban, ← → untuk pindah soal, B untuk menandai.</div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-topik" hidden>
+ <h2>Uroginekologi dan persalinan paling sering keluar di 2026</h2>
+ <p class="lead">Batang merah: porsi topik dari semua soal empat sitting 2026 (Jan, Mei, Jul, Okt). Batang hijau: berapa persen soal topik itu sudah Anda jawab benar. Urutan ini dipakai untuk menyusun rencana belajar.</p>
+ <div class="plan" id="plan"></div>
+ <div class="kpis" id="kpis"></div>
+ <div id="tlist"></div>
+</section>
+
+<section class="view" id="v-simulasi" hidden>
+ <div id="simSetup" class="card">
+  <h2>Simulasi ujian berwaktu</h2>
+  <p class="lead">Soal diambil acak dengan bobot: topik yang sering keluar dan soal yang berulang lebih mungkin terpilih. Jawaban baru ditampilkan setelah Anda menyerahkan. Durasi resmi belum tercantum di sumber, jadi atur sesuai jadwal ujian Anda.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+   <label for="sN">Jumlah soal<input type="number" id="sN" min="10" max="200" value="100"></label>
+   <label for="sMin">Waktu (menit)<input type="number" id="sMin" min="5" max="300" value="120"></label>
+   <label class="chk"><input type="checkbox" id="sInf" checked> Sertakan soal berkunci inferensi</label>
+   <button class="btn pri" id="sStart" type="button">Mulai simulasi</button>
+  </div>
+  <div id="simHist" style="margin-top:16px"></div>
+ </div>
+ <div id="simRun" hidden>
+  <div class="bar" style="margin:0 0 12px"><div class="timer" id="sTimer">00:00</div><div class="grp"><span class="count" id="sProg"></span><button class="btn pri" id="sSubmit" type="button">Serahkan</button></div></div>
+  <div class="card" id="scard"></div>
+  <div class="navgrid" id="sNav"></div>
+ </div>
+ <div id="simRes" hidden></div>
+</section>
+
+<section class="view" id="v-tentang" hidden>
+ <h2>Dari mana soal dan kuncinya</h2>
+ <div class="legend">
+  <p>Soal diambil apa adanya dari file di Google Drive Anda: UNAS Juli 2024 (Kolegium), Oktober 2024, Juli 2025, Januari 2026, Mei 2026 (Kesepakatan Tokyo Hub), Juli 2026 (Soal UKN Juli 2026 dan file Kesepakatan), Oktober 2026 (UKN CBT dan file Kesepakatan), serta Kumpulan 2025–2026 Kesepakatan Bajawa. Tambahan dari folder KOLIBRI goes to UNAS: file Jawaban INH untuk Januari, Mei, Juli dan Oktober 2023; Januari, Mei, Juli dan Oktober 2024; Januari, April–Juli dan Oktober 2025; Mei dan Juli 2026. Soal yang sama di beberapa sitting digabung menjadi satu kartu; label sitting di kartu menunjukkan di mana saja soal itu muncul.</p>
+  <div class="box src"><h4>Kunci dari file sumber</h4>Opsi yang ditandai (highlight) di file. Bila soal muncul di beberapa sitting, yang dipakai adalah kunci dari sitting paling baru yang menandai satu opsi; nama sumbernya tertulis di kartu.</div>
+  <div class="box var"><h4>Kunci berbeda antar sumber</h4>File yang berbeda menandai opsi berbeda. Kartu menampilkan semua versinya supaya Anda bisa memutuskan sendiri.</div>
+  <div class="box inf"><h4>Inferensi Claude</h4>Tidak ada kunci di file. Semuanya soal baru Oktober 2026: file Kesepakatan Oktober 2026 terlalu besar untuk diunduh sehingga hanya teksnya yang terbaca, tanpa highlight, dan folder tambahan belum memuat kunci Oktober 2026. Jawaban ini dari pedoman (ACOG, RCOG, ESHRE, FIGO, NICE) dan bukan kesepakatan forum. Cocokkan dengan kunci kesepakatan bila Anda punya.</div>
+  <div class="box note"><h4>Catatan di file sumber</h4>Komentar yang tertulis di file (misalnya "jawaban pembuat soal", rujukan buku) dipindahkan dari teks opsi ke kotak ini supaya soal tetap bersih.</div>
+  <p>Keterbatasan: Januari 2023 hanya terbaca 68 soal karena halaman awal file-nya tidak bernomor. Gambar hanya tersedia bila file sumbernya bisa diunduh; beberapa soal bergambar dari PDF tidak menyertakan gambarnya dan ditandai di kartu. Pemetaan topik dilakukan manual per soal (soal 2023–2025 tambahan dipetakan otomatis lalu dikoreksi), tetapi satu soal hanya masuk ke satu topik. Riwayat jawaban disimpan di browser ini saja.</p>
+  <table><thead><tr><th>Sitting</th><th>Soal terbaca</th><th>Sudah pernah keluar di sitting sebelumnya</th></tr></thead><tbody id="sitTable"></tbody></table>
+ </div>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCDE';
+const SK='cbtobgin.v1';
+let DB=null,Q=[],TOP={},IMG={};
+let st={ans:{},bm:{},sims:[]};
+try{const s=JSON.parse(localStorage.getItem(SK)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
+let list=[],pos=0,revealed=false,picked=null;
+
+function keyInfo(q){
+ if(q.kt==='inferred')return {cls:'inf',h:'Inferensi Claude, bukan kunci kesepakatan',b:''};
+ if(q.kt==='note')return {cls:'src',h:'Kunci dari catatan di file sumber',b:''};
+ return {cls:'src',h:'Kunci dari file sumber',b:q.kl?('Sumber kunci: '+q.kl):''};
+}
+function optsHTML(q,mode,chosen){
+ return q.o.map((o,i)=>{
+  let c='';
+  if(mode==='reveal'){if(q.a.includes(i))c='ok';else if(chosen===i)c='bad';}
+  else if(mode==='pick'&&chosen===i)c='pick';
+  return `<button type="button" class="opt ${c}" data-i="${i}" ${mode==='reveal'?'disabled':''}><b>${L[i]}</b><span>${esc(o)}</span></button>`}).join('');
+}
+function imgHTML(q){
+ let h=q.img.map(id=>IMG[id]?`<img class="qimg" alt="Gambar soal" src="${IMG[id]}">`:'').join('');
+ if(q.mi&&!q.img.length)h+=`<div class="noimg">Soal ini merujuk ke gambar yang tidak ada di file teks sumber.</div>`;
+ return h;
+}
+function metaHTML(q,idx,total){
+ const sits=q.sit.map(s=>`<span class="chip">${esc(s)}</span>`).join('');
+ const f=q.f>=3?`<span class="freq">Keluar di ${q.f} sitting</span>`:'';
+ return `<div class="meta"><span class="tag">${esc(TOP[q.t])}</span>${f}${sits}<span class="chip">${idx+1} / ${total}</span>${st.bm[q.k]?'<span class="chip">Ditandai</span>':''}</div>`;
+}
+function revealHTML(q){
+ const k=keyInfo(q);
+ let h=`<div class="box ${k.cls}"><h4>${esc(k.h)}: ${q.a.map(i=>L[i]).join(' / ')}</h4>${esc(k.b)}${q.x?`<div>${esc(q.x)}</div>`:''}</div>`;
+ if(q.pk){h+=`<div class="box var"><h4>Kunci berbeda antar sumber</h4>${Object.entries(q.pk).map(([s,v])=>esc(s)+': '+esc(v)).join(' · ')}</div>`}
+ if(q.n&&q.n.length)h+=`<div class="box note"><h4>Catatan di file sumber</h4>${q.n.map(esc).join('<br>')}</div>`;
+ return `<div class="rev">${h}</div>`;
+}
+function filters(){
+ const t=$('#fTopic').value,s=$('#fSit').value,k=$('#fKey').value,stt=$('#fStat').value,hy=$('#fHy').checked,qq=$('#fSearch').value.trim().toLowerCase();
+ let l=Q.filter(q=>(!t||q.t===t)&&(!s||q.sit.includes(s))&&(!hy||q.f>=3)
+  &&(!k||(k==='var'?!!q.pk:q.kt===k))
+  &&(!stt||(stt==='new'?!st.ans[q.k]:stt==='wrong'?(st.ans[q.k]&&st.ans[q.k].w>0):!!st.bm[q.k]))
+  &&(!qq||(q.s+' '+q.o.join(' ')).toLowerCase().includes(qq)));
+ if($('#fShuf').checked){l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}}
+ list=l;pos=0;renderQ();
+ try{sessionStorage.setItem(SK+'.f',JSON.stringify({t,s,k,stt,hy,qq}))}catch(e){}
+}
+function progress(){
+ const done=Q.filter(q=>st.ans[q.k]).length,ok=Q.filter(q=>st.ans[q.k]&&st.ans[q.k].last).length;
+ $('#pText').textContent=`Dikerjakan ${done} dari ${Q.length} · benar pada percobaan terakhir ${ok}`;
+ $('#pBar').style.width=(done/Q.length*100)+'%';
+}
+function renderQ(){
+ $('#fCount').textContent=list.length+' soal cocok dengan filter';
+ progress();
+ const c=$('#qcard');
+ if(!list.length){c.innerHTML='<div class="empty">Tidak ada soal untuk filter ini.</div>';return}
+ const q=list[pos];revealed=false;picked=null;
+ const flash=$('#fFlash').checked;
+ c.innerHTML=metaHTML(q,pos,list.length)+`<p class="stem">${esc(q.s)}</p>`+imgHTML(q)+
+  `<div class="opts" id="opts">${optsHTML(q,'pick',null)}</div><div id="rev"></div>`+
+  `<div class="bar"><div class="grp"><button class="btn" id="prev" type="button" ${pos?'':'disabled'}>← Sebelumnya</button><button class="btn" id="bm" type="button">${st.bm[q.k]?'Hapus tanda':'Tandai'}</button></div>`+
+  `<div class="grp">${flash?'<button class="btn" id="show" type="button">Lihat jawaban</button>':''}<button class="btn pri" id="next" type="button" ${pos<list.length-1?'':'disabled'}>Berikutnya →</button></div></div>`;
+ c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+ $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+ $('#bm').onclick=()=>{st.bm[q.k]=!st.bm[q.k];if(!st.bm[q.k])delete st.bm[q.k];save();const p=pos;renderQ();};
+ if(flash)$('#show').onclick=()=>reveal(null);
+}
+function choose(i){if(revealed)return;reveal(i)}
+function reveal(i){
+ const q=list[pos];revealed=true;
+ if(i!==null){const ok=q.a.includes(i);const r=st.ans[q.k]||{n:0,w:0};r.n++;if(!ok)r.w++;r.last=ok;r.c=L[i];st.ans[q.k]=r;save();progress()}
+ $('#opts').innerHTML=optsHTML(q,'reveal',i);
+ $('#rev').innerHTML=revealHTML(q);
+}
+function go(d){const n=pos+d;if(n<0||n>=list.length)return;pos=n;renderQ();window.scrollTo({top:0})}
+
+function renderTopics(){
+ const S=DB.stats,mx=Math.max(...S.map(x=>x.p26));
+ const totalOk=Q.filter(q=>st.ans[q.k]&&st.ans[q.k].last).length;
+
+ const PH=[['2026-12-15','2026-12-20','Fase 1: tier A',['URO','LD','INF','IF','DM'],'Simulasi 1 pada Minggu 20 Des. Target ≥70%.'],
+  ['2026-12-21','2026-12-27','Fase 2: tier B',['FW','AM','AN','OV','HT','CXS','TW'],'Simulasi 2 pada Minggu 27 Des. Target ≥75%.'],
+  ['2026-12-28','2027-01-02','Fase 3: tier C',['EC','PT','MED','SURG','GTD','CXC','PID','PN','AUB','KB','MEN','EP','ENDO'],'Simulasi tengah fase pada Rabu 30 Des.'],
+  ['2027-01-03','2027-01-03','Simulasi penuh',null,'Kerjakan 100 soal di tab Simulasi, lalu bahas semua yang salah.'],
+  ['2027-01-04','2027-01-06','Fase 5: ulangan',null,'Status "salah" dan "ditandai", jenis kunci "var" dan inferensi. Simulasi Sen 4 dan Rab 6 Jan, target ≥85%.'],
+  ['2027-01-07','2027-01-07','Hari tenang',null,'Flashcard soal ≥3 sitting saja, sekitar 1 jam. Tidur cukup.'],
+  ['2027-01-08','2027-01-09','Hari ujian',null,'Semoga lancar.']];
+ const td=new Date(),ds=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+ const dleft=Math.round((new Date('2027-01-08T00:00:00')-new Date(ds+'T00:00:00'))/864e5);
+ const ph=PH.find(p=>ds>=p[0]&&ds<=p[1])||(ds<PH[0][0]?PH[0]:null);
+ let ph_html=`<h3>${dleft>0?dleft+' hari lagi menuju ujian 8–9 Januari 2027':(dleft>=-1?'Hari ujian':'Ujian sudah lewat')}</h3>`;
+ if(ph){
+  ph_html+=`<p><b>${esc(ph[2])}</b> (${ph[0].slice(8)}/${ph[0].slice(5,7)} – ${ph[1].slice(8)}/${ph[1].slice(5,7)}). ${esc(ph[4])}</p>`;
+  if(ph[3]){const qs=Q.filter(q=>ph[3].includes(q.t)),done=qs.filter(q=>st.ans[q.k]).length;
+   const end=new Date(ph[1]+'T00:00:00'),rem=Math.max(1,Math.round((end-new Date(ds+'T00:00:00'))/864e5)+1);
+   ph_html+=`<p>Topik fase ini: ${ph[3].map(t=>esc((S.find(x=>x.t===t)||{name:t}).name)).join(', ')}.</p><div class="pbar"><i style="width:${Math.round(done/qs.length*100)}%"></i></div><p>${done} dari ${qs.length} soal fase ini sudah dikerjakan. Target hari ini: sekitar ${Math.max(0,Math.ceil((qs.length-done)/rem))} soal baru.</p>`;}
+ }
+ $('#plan').innerHTML=ph_html;
+ $('#kpis').innerHTML=[[Q.length,'soal unik'],[Q.filter(q=>q.f>=3).length,'soal keluar di ≥3 sitting'],[Q.filter(q=>q.kt==='inferred').length,'soal berkunci inferensi'],[totalOk,'sudah benar']].map(([v,l])=>`<div class="kpi"><b>${v}</b>${l}</div>`).join('');
+ $('#tlist').innerHTML=S.map(x=>{
+  const qs=Q.filter(q=>q.t===x.t),ok=qs.filter(q=>st.ans[q.k]&&st.ans[q.k].last).length,pct=qs.length?Math.round(ok/qs.length*100):0;
+  return `<div class="trow"><div><div class="nm">${esc(x.name)}</div><div class="sm">${x.u} soal unik · ${x.hy} soal keluar di ≥3 sitting</div></div>
+  <div class="bars"><div class="hb"><span style="width:${x.p26/mx*70}%"></span>${x.p26}% soal 2026</div><div class="hb"><span class="p" style="width:${Math.max(pct*0.7,1)}%"></span>${pct}% benar</div></div>
+  <button class="btn" type="button" data-t="${esc(x.t)}">Latih</button></div>`}).join('');
+ $('#tlist').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#fTopic').value=b.dataset.t;$('#fStat').value='';location.hash='latihan';filters()});
+}
+
+// simulation
+let sim=null,tick=null;
+function pickSim(n,inc){
+ let pool=Q.filter(q=>inc||q.kt!=='inferred');
+ const w=pool.map(q=>1+Math.min(q.f,5)*0.6);
+ const out=[];const used=new Set();
+ n=Math.min(n,pool.length);
+ while(out.length<n){let r=Math.random()*w.reduce((a,b,i)=>a+(used.has(i)?0:b),0);for(let i=0;i<pool.length;i++){if(used.has(i))continue;r-=w[i];if(r<=0){used.add(i);out.push(pool[i]);break}}}
+ return out;
+}
+function startSim(){
+ const n=Math.max(10,Math.min(200,+$('#sN').value||100)),m=Math.max(5,Math.min(300,+$('#sMin').value||120));
+ sim={qs:pickSim(n,$('#sInf').checked),ch:{},pos:0,end:Date.now()+m*60000,min:m};
+ $('#simSetup').hidden=true;$('#simRes').hidden=true;$('#simRun').hidden=false;
+ renderSim();clearInterval(tick);tick=setInterval(timer,1000);timer();
+}
+function timer(){if(!sim)return;const s=Math.max(0,Math.round((sim.end-Date.now())/1000));$('#sTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s<=0)submitSim()}
+function renderSim(){
+ const q=sim.qs[sim.pos],ch=sim.ch[sim.pos];
+ $('#scard').innerHTML=metaHTML(q,sim.pos,sim.qs.length).replace(/<span class="chip">[^<]*(UNAS|Kumpulan)[^<]*<\/span>/g,'')+`<p class="stem">${esc(q.s)}</p>`+imgHTML(q)+`<div class="opts">${optsHTML(q,'pick',ch)}</div>`+
+ `<div class="bar"><button class="btn" id="sp" type="button" ${sim.pos?'':'disabled'}>← Sebelumnya</button><button class="btn pri" id="sn" type="button" ${sim.pos<sim.qs.length-1?'':'disabled'}>Berikutnya →</button></div>`;
+ $('#scard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sim.ch[sim.pos]=+b.dataset.i;renderSim()});
+ $('#sp').onclick=()=>{sim.pos--;renderSim()};$('#sn').onclick=()=>{sim.pos++;renderSim()};
+ $('#sNav').innerHTML=sim.qs.map((_,i)=>`<button type="button" data-i="${i}" class="${sim.ch[i]!==undefined?'ans':''} ${i===sim.pos?'cur':''}">${i+1}</button>`).join('');
+ $('#sNav').querySelectorAll('button').forEach(b=>b.onclick=()=>{sim.pos=+b.dataset.i;renderSim()});
+ $('#sProg').textContent=Object.keys(sim.ch).length+' dari '+sim.qs.length+' terjawab';
+}
+function submitSim(){
+ if(!sim)return;clearInterval(tick);
+ const s=sim;sim=null;
+ let ok=0;const byT={};
+ s.qs.forEach((q,i)=>{const c=s.ch[i],good=c!==undefined&&q.a.includes(c);if(good)ok++;byT[q.t]=byT[q.t]||[0,0];byT[q.t][1]++;if(good)byT[q.t][0]++;
+  if(c!==undefined){const r=st.ans[q.k]||{n:0,w:0};r.n++;if(!good)r.w++;r.last=good;r.c=L[c];st.ans[q.k]=r}});
+ const pct=Math.round(ok/s.qs.length*100);
+ const now=new Date();st.sims.unshift({d:now.toLocaleString('id-ID'),n:s.qs.length,ok,pct});st.sims=st.sims.slice(0,20);save();
+ $('#simRun').hidden=true;const R=$('#simRes');R.hidden=false;
+ const rows=Object.entries(byT).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([t,[a,b]])=>`<div class="hb" style="margin:4px 0"><span class="p" style="width:${Math.max(a/b*60,1)}%"></span>${esc(TOP[t])}: ${a}/${b}</div>`).join('');
+ R.innerHTML=`<div class="card"><h2>Skor ${ok} dari ${s.qs.length} (${pct}%)</h2><p class="lead">Topik diurutkan dari yang paling lemah. Semua jawaban sudah masuk ke riwayat, jadi filter "Pernah salah" di tab Latihan langsung berisi soal yang salah di sini.</p>${rows}
+ <div class="bar"><button class="btn" id="rv" type="button">Tinjau semua soal</button><button class="btn pri" id="again" type="button">Simulasi baru</button></div><div id="rvl"></div></div>`;
+ $('#again').onclick=()=>{R.hidden=true;$('#simSetup').hidden=false;renderHist()};
+ $('#rv').onclick=()=>{$('#rvl').innerHTML=s.qs.map((q,i)=>`<div class="card" style="margin-top:14px">${metaHTML(q,i,s.qs.length)}<p class="stem">${esc(q.s)}</p>${imgHTML(q)}<div class="opts">${optsHTML(q,'reveal',s.ch[i])}</div>${revealHTML(q)}</div>`).join('')};
+ renderTopics();progress();
+}
+function renderHist(){$('#simHist').innerHTML=st.sims.length?'<table><thead><tr><th>Waktu</th><th>Skor</th></tr></thead><tbody>'+st.sims.map(x=>`<tr><td>${esc(x.d)}</td><td>${x.ok}/${x.n} (${x.pct}%)</td></tr>`).join('')+'</tbody></table>':''}
+
+function route(){
+ const h=(location.hash||'#latihan').slice(1);const v=['latihan','topik','simulasi','tentang'].includes(h)?h:'latihan';
+ document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(v==='topik'&&DB)renderTopics();
+}
+window.addEventListener('hashchange',route);route();
+
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ const v=(location.hash||'#latihan').slice(1);
+ if(v==='latihan'&&list.length){
+  const k=e.key.toUpperCase();let i=L.indexOf(k);if(i<0&&/^[1-5]$/.test(e.key))i=+e.key-1;
+  if(i>=0&&i<list[pos].o.length&&!revealed){choose(i);e.preventDefault()}
+  else if(e.key===' '&&!revealed){reveal(null);e.preventDefault()}
+  else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+  else if(k==='B')$('#bm')?.click();
+ }else if(v==='simulasi'&&sim){
+  const k=e.key.toUpperCase();let i=L.indexOf(k);if(i<0&&/^[1-5]$/.test(e.key))i=+e.key-1;
+  if(i>=0&&i<sim.qs[sim.pos].o.length){sim.ch[sim.pos]=i;renderSim()}
+  else if(e.key==='ArrowRight'&&sim.pos<sim.qs.length-1){sim.pos++;renderSim()}else if(e.key==='ArrowLeft'&&sim.pos>0){sim.pos--;renderSim()}
+ }
+});
+
+fetch('data.json').then(r=>r.json()).then(d=>{
+ DB=d;Q=d.q;TOP=d.topics;IMG=d.img;
+ $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa`;
+ $('#fTopic').innerHTML='<option value="">Semua topik</option>'+d.stats.map(x=>`<option value="${esc(x.t)}">${esc(x.name)} (${x.u})</option>`).join('');
+ const sits=Object.keys(d.sittings).concat(['Kumpulan 2025–2026']);
+ $('#fSit').innerHTML='<option value="">Semua sitting</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');
+ $('#sitTable').innerHTML=Object.entries(d.sittings).map(([s,[n,r]])=>`<tr><td>${esc(s)}</td><td>${n}</td><td>${s==='UNAS Jan 2023'?'(sitting paling awal di bank ini)':r+' ('+Math.round(r/n*100)+'%)'}</td></tr>`).join('');
+ try{const f=JSON.parse(sessionStorage.getItem(SK+'.f')||'null');if(f){$('#fTopic').value=f.t;$('#fSit').value=f.s;$('#fKey').value=f.k;$('#fStat').value=f.stt;$('#fHy').checked=f.hy;$('#fSearch').value=f.qq}}catch(e){}
+ ['#fTopic','#fSit','#fKey','#fStat','#fHy','#fShuf'].forEach(s=>$(s).addEventListener('change',filters));
+ $('#fFlash').addEventListener('change',renderQ);
+ let tm;$('#fSearch').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(filters,250)});
+ $('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(b.dataset.c){st.ans={};save();b.textContent='Hapus riwayat jawaban';delete b.dataset.c;filters();renderTopics()}else{b.dataset.c=1;b.textContent='Klik sekali lagi untuk menghapus'}};
+ $('#sStart').onclick=startSim;$('#sSubmit').onclick=submitSim;
+ renderHist();filters();route();
+}).catch(e=>{$('#qcard').innerHTML='<div class="empty">Bank soal gagal dimuat. Muat ulang halaman.</div>';$('#hsub').textContent=''});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>
