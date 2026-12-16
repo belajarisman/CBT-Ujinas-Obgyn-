@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan CBT Obgin</title>
-<meta name="claude:search" content="Bank latihan soal pilihan ganda obstetri dan ginekologi dari 15 sitting UNAS 2023–2026 dan file Kompilasi UNAS, dengan mode flashcard, latihan per topik, dan simulasi ujian berwaktu. Setiap soal menampilkan kunci dari file sumber atau tanda bila kunci adalah inferensi. Mirip aplikasi qbank untuk ujian kedokteran.">
+<meta name="claude:search" content="Bank latihan soal pilihan ganda obstetri dan ginekologi dari 15 sitting UNAS 2023–2026, file Kompilasi UNAS, serta bank latihan POGI dan INACOG, dengan mode flashcard, latihan per topik, dan simulasi ujian berwaktu. Setiap soal menampilkan kunci dari file sumber atau tanda bila kunci adalah inferensi. Mirip aplikasi qbank untuk ujian kedokteran.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -164,7 +164,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <section class="view" id="v-tentang" hidden>
  <h2>Dari mana soal dan kuncinya</h2>
  <div class="legend">
-  <p>Soal diambil apa adanya dari file di Google Drive Anda: UNAS Juli 2024 (Kolegium), Oktober 2024, Juli 2025, Januari 2026, Mei 2026 (Kesepakatan Tokyo Hub), Juli 2026 (Soal UKN Juli 2026 dan file Kesepakatan), Oktober 2026 (UKN CBT dan file Kesepakatan), serta Kumpulan 2025–2026 Kesepakatan Bajawa. Tambahan dari folder KOLIBRI goes to UNAS: file Jawaban INH untuk Januari, Mei, Juli dan Oktober 2023; Januari, Mei, Juli dan Oktober 2024; Januari, April–Juli dan Oktober 2025; Mei dan Juli 2026. Update Desember 2026: file KOMPILASI UNAS ALL (kunci Dok Iwa, kunci Kesepakatan termasuk FIX Oktober 2026, rujukan Williams/Blueprints) beserta gambar-gambarnya. Soal yang sama di beberapa sitting digabung menjadi satu kartu; label sitting di kartu menunjukkan di mana saja soal itu muncul.</p>
+  <p>Soal diambil apa adanya dari file di Google Drive Anda: UNAS Juli 2024 (Kolegium), Oktober 2024, Juli 2025, Januari 2026, Mei 2026 (Kesepakatan Tokyo Hub), Juli 2026 (Soal UKN Juli 2026 dan file Kesepakatan), Oktober 2026 (UKN CBT dan file Kesepakatan), serta Kumpulan 2025–2026 Kesepakatan Bajawa. Tambahan dari folder KOLIBRI goes to UNAS: file Jawaban INH untuk Januari, Mei, Juli dan Oktober 2023; Januari, Mei, Juli dan Oktober 2024; Januari, April–Juli dan Oktober 2025; Mei dan Juli 2026. Update Desember 2026: file KOMPILASI UNAS ALL (kunci Dok Iwa, kunci Kesepakatan termasuk FIX Oktober 2026, rujukan Williams/Blueprints) beserta gambar-gambarnya. Update 16 Desember 2026: bank latihan "Soal ujian POGI terjawab" (kunci dari highlight kuning), "INACOG 3 ed Camilia" (highlight kuning) dan "INACOG part 2" (kunci dari teks merah, beserta pembahasannya). Ketiganya bukan soal UNAS asli, jadi soal yang hanya ada di bank ini tidak dihitung sebagai sitting UNAS, tidak masuk simulasi, dan tidak masuk target harian. Soal yang sama di beberapa sitting digabung menjadi satu kartu; label sitting di kartu menunjukkan di mana saja soal itu muncul.</p>
   <div class="box src"><h4>Kunci dari file sumber</h4>Opsi yang ditandai (highlight) di file. Bila soal muncul di beberapa sitting, yang dipakai adalah kunci dari sitting paling baru yang menandai satu opsi; nama sumbernya tertulis di kartu.</div>
   <div class="box var"><h4>Kunci berbeda antar sumber</h4>File yang berbeda menandai opsi berbeda. Kartu menampilkan semua versinya supaya Anda bisa memutuskan sendiri.</div>
   <div class="box inf"><h4>Inferensi Claude</h4>Tidak ada kunci di file mana pun. Tinggal 4 soal Oktober 2026; sebagian besar inferensi sebelumnya sudah diganti kunci kesepakatan dari file Kompilasi, dan catatan di kartu menyebut apakah inferensi lama sama atau berbeda. Jawaban ini dari pedoman (ACOG, RCOG, ESHRE, FIGO, NICE) dan bukan kesepakatan forum. Cocokkan dengan kunci kesepakatan bila Anda punya.</div>
@@ -215,9 +215,11 @@ function revealHTML(q){
  if(q.n&&q.n.length)h+=`<div class="box note"><h4>Catatan di file sumber</h4>${q.n.map(esc).join('<br>')}</div>`;
  return `<div class="rev">${h}</div>`;
 }
+const BANK=['Bank POGI (soal ujian terjawab)','INACOG ed. 3','INACOG part 2'];
+function isBank(q){return q.sit.every(s=>BANK.includes(s))}
 function filters(){
  const t=$('#fTopic').value,s=$('#fSit').value,k=$('#fKey').value,stt=$('#fStat').value,hy=$('#fHy').checked,qq=$('#fSearch').value.trim().toLowerCase();
- let l=Q.filter(q=>(!t||q.t===t)&&(!s||q.sit.includes(s))&&(!hy||q.f>=3)
+ let l=Q.filter(q=>(!t||q.t===t)&&(!s||(s==='@ujian'?!isBank(q):s==='@bank'?isBank(q):q.sit.includes(s)))&&(!hy||q.f>=3)
   &&(!k||(k==='var'?!!q.pk:q.kt===k))
   &&(!stt||(stt==='new'?!st.ans[q.k]:stt==='wrong'?(st.ans[q.k]&&st.ans[q.k].w>0):!!st.bm[q.k]))
   &&(!qq||(q.s+' '+q.o.join(' ')).toLowerCase().includes(qq)));
@@ -261,7 +263,7 @@ function renderTopics(){
 
  const PH=[['2026-12-15','2026-12-20','Fase 1: tier A',['URO','LD','INF','IF','DM'],'Simulasi 1 pada Minggu 20 Des. Target ≥70%.'],
   ['2026-12-21','2026-12-27','Fase 2: tier B',['FW','AM','AN','OV','HT','CXS','TW'],'Simulasi 2 pada Minggu 27 Des. Target ≥75%.'],
-  ['2026-12-28','2027-01-02','Fase 3: tier C',['EC','PT','MED','SURG','GTD','CXC','PID','PN','AUB','KB','MEN','EP','ENDO'],'Simulasi tengah fase pada Rabu 30 Des.'],
+  ['2026-12-28','2027-01-02','Fase 3: tier C',['EC','PT','MED','SURG','GTD','CXC','PID','PN','AUB','KB','MEN','EP','ENDO'],'Simulasi tengah fase pada Rabu 30 Des. Soal bank POGI dan INACOG adalah tambahan bila ada waktu: pilih "Hanya bank POGI & INACOG" di filter sitting.'],
   ['2027-01-03','2027-01-03','Simulasi penuh',null,'Kerjakan 100 soal di tab Simulasi, lalu bahas semua yang salah.'],
   ['2027-01-04','2027-01-06','Fase 5: ulangan',null,'Status "salah" dan "ditandai", jenis kunci "var" dan inferensi. Simulasi Sen 4 dan Rab 6 Jan, target ≥85%.'],
   ['2027-01-07','2027-01-07','Hari tenang',null,'Flashcard soal ≥3 sitting saja, sekitar 1 jam. Tidur cukup.'],
@@ -272,7 +274,7 @@ function renderTopics(){
  let ph_html=`<h3>${dleft>0?dleft+' hari lagi menuju ujian 8–9 Januari 2027':(dleft>=-1?'Hari ujian':'Ujian sudah lewat')}</h3>`;
  if(ph){
   ph_html+=`<p><b>${esc(ph[2])}</b> (${ph[0].slice(8)}/${ph[0].slice(5,7)} – ${ph[1].slice(8)}/${ph[1].slice(5,7)}). ${esc(ph[4])}</p>`;
-  if(ph[3]){const qs=Q.filter(q=>ph[3].includes(q.t)),done=qs.filter(q=>st.ans[q.k]).length;
+  if(ph[3]){const qs=Q.filter(q=>ph[3].includes(q.t)&&!isBank(q)),done=qs.filter(q=>st.ans[q.k]).length;
    const end=new Date(ph[1]+'T00:00:00'),rem=Math.max(1,Math.round((end-new Date(ds+'T00:00:00'))/864e5)+1);
    ph_html+=`<p>Topik fase ini: ${ph[3].map(t=>esc((S.find(x=>x.t===t)||{name:t}).name)).join(', ')}.</p><div class="pbar"><i style="width:${Math.round(done/qs.length*100)}%"></i></div><p>${done} dari ${qs.length} soal fase ini sudah dikerjakan. Target hari ini: sekitar ${Math.max(0,Math.ceil((qs.length-done)/rem))} soal baru.</p>`;}
  }
@@ -289,7 +291,7 @@ function renderTopics(){
 // simulation
 let sim=null,tick=null;
 function pickSim(n,inc){
- let pool=Q.filter(q=>inc||q.kt!=='inferred');
+ let pool=Q.filter(q=>(inc||q.kt!=='inferred')&&!isBank(q));
  const w=pool.map(q=>1+Math.min(q.f,5)*0.6);
  const out=[];const used=new Set();
  n=Math.min(n,pool.length);
@@ -357,10 +359,10 @@ document.addEventListener('keydown',e=>{
 
 fetch('data.json').then(r=>r.json()).then(d=>{
  DB=d;Q=d.q;TOP=d.topics;IMG=d.img;
- $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa + Kompilasi`;
+ $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa + Kompilasi + bank POGI/INACOG`;
  $('#fTopic').innerHTML='<option value="">Semua topik</option>'+d.stats.map(x=>`<option value="${esc(x.t)}">${esc(x.name)} (${x.u})</option>`).join('');
- const sits=Object.keys(d.sittings).concat(['Kumpulan 2025–2026','Bimbingan/latihan (Kompilasi)']);
- $('#fSit').innerHTML='<option value="">Semua sitting</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');
+ const sits=Object.keys(d.sittings).concat([...new Set(Q.flatMap(q=>q.sit))].filter(s=>!(s in d.sittings)));
+ $('#fSit').innerHTML='<option value="">Semua sitting</option><option value="@ujian">Hanya soal ujian (tanpa bank POGI/INACOG)</option><option value="@bank">Hanya bank POGI & INACOG</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');
  $('#sitTable').innerHTML=Object.entries(d.sittings).map(([s,[n,r]])=>`<tr><td>${esc(s)}</td><td>${n}</td><td>${s==='UNAS Jan 2023'?'(sitting paling awal di bank ini)':r+' ('+Math.round(r/n*100)+'%)'}</td></tr>`).join('');
  try{const f=JSON.parse(sessionStorage.getItem(SK+'.f')||'null');if(f){$('#fTopic').value=f.t;$('#fSit').value=f.s;$('#fKey').value=f.k;$('#fStat').value=f.stt;$('#fHy').checked=f.hy;$('#fSearch').value=f.qq}}catch(e){}
  ['#fTopic','#fSit','#fKey','#fStat','#fHy','#fShuf'].forEach(s=>$(s).addEventListener('change',filters));

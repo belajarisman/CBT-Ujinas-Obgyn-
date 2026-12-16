@@ -1,6 +1,6 @@
 # Latihan CBT Obgin
 
-Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 503 soal unik dari 15 sitting (Januari 2023 sampai Oktober 2026), Kumpulan Bajawa 2025–2026, dan file KOMPILASI UNAS ALL. Sebanyak 50 soal menampilkan gambarnya.
+Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 750 soal unik: 503 soal ujian dari 15 sitting UNAS (Januari 2023 sampai Oktober 2026), Kumpulan Bajawa 2025–2026, dan file KOMPILASI UNAS ALL, ditambah 247 soal dari bank latihan POGI dan INACOG. Sebanyak 67 soal menampilkan gambarnya.
 
 Fiturnya:
 - latihan per topik dan sitting, dengan mode flashcard;
@@ -59,7 +59,7 @@ Lihat [UPDATE.md](UPDATE.md).
   - Riwayat di HP dan laptop juga terpisah.
 - **Mode offline**: setelah situs dibuka sekali dengan internet, halaman dan soal tetap bisa dibuka tanpa koneksi.
   - Di HP, pilih **Add to Home Screen** supaya terbuka seperti aplikasi.
-- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v2'` pada `sw.js`, misalnya menjadi `v3`, supaya browser mengambil versi baru. Setelah itu commit.
+- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v3'` pada `sw.js`, misalnya menjadi `v4`, supaya browser mengambil versi baru. Setelah itu commit.
 - **Mencoba di komputer sendiri**: jalankan `python3 -m http.server` di folder ini, lalu buka http://localhost:8000. Membuka `index.html` langsung dengan klik ganda tidak bisa, karena browser memblokir pemuatan `data.json` dari file lokal.
 
 ## Tanda kunci
