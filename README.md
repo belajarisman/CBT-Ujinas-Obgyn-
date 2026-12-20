@@ -1,6 +1,8 @@
 # Latihan CBT Obgin
 
-Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 750 soal unik: 503 soal ujian dari 15 sitting UNAS (Januari 2023 sampai Oktober 2026), Kumpulan Bajawa 2025–2026, dan file KOMPILASI UNAS ALL, ditambah 247 soal dari bank latihan POGI dan INACOG. Sebanyak 67 soal menampilkan gambarnya.
+Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 755 soal unik: 503 soal ujian dari 15 sitting UNAS (Januari 2023 sampai Oktober 2026), Kumpulan Bajawa 2025–2026, dan file KOMPILASI UNAS ALL, ditambah 247 soal dari bank latihan POGI dan INACOG serta 5 contoh soal (contoh.docx). Sebanyak 67 soal menampilkan gambarnya.
+
+Sejak 20 Desember 2026 ada tambahan 6.712 soal latihan dari 6 buku (Lange Q&A, Blueprints, Williams Study Guide ed. 23 dan 25, MRCOG Part 1 dan Part 2) dengan 866 gambar. Pilih bukunya di filter **Sumber soal**. Soal buku tidak masuk peta topik, target harian, dan simulasi UNAS.
 
 Fiturnya:
 - latihan per topik dan sitting, dengan mode flashcard;
@@ -14,7 +16,9 @@ Situs ini statis: hanya HTML, JSON, dan JavaScript, tanpa server dan tanpa build
 | File | Fungsi |
 | --- | --- |
 | `index.html` | Seluruh tampilan dan logika aplikasi |
-| `data.json` | Bank soal, kunci, catatan sumber, gambar, statistik topik |
+| `data.json` | Bank soal UNAS, kunci, catatan sumber, gambar, statistik topik |
+| `buku.json` | 6.712 soal latihan dari 6 buku (dimuat saat dipilih) |
+| `img-la.json`, `img-mr1.json`, `img-mr2.json`, `img-w23.json`, `img-w25.json` | Gambar soal buku, satu file per buku |
 | `manifest.webmanifest`, `icons/` | Supaya bisa dipasang di layar utama HP seperti aplikasi |
 | `sw.js` | Menyimpan halaman dan soal supaya tetap bisa dibuka tanpa internet |
 | `.github/workflows/pages.yml` | Deploy otomatis ke GitHub Pages setiap kali ada push ke `main` |
@@ -59,7 +63,7 @@ Lihat [UPDATE.md](UPDATE.md).
   - Riwayat di HP dan laptop juga terpisah.
 - **Mode offline**: setelah situs dibuka sekali dengan internet, halaman dan soal tetap bisa dibuka tanpa koneksi.
   - Di HP, pilih **Add to Home Screen** supaya terbuka seperti aplikasi.
-- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v3'` pada `sw.js`, misalnya menjadi `v4`, supaya browser mengambil versi baru. Setelah itu commit.
+- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v5'` pada `sw.js`, misalnya menjadi `v6`, supaya browser mengambil versi baru. Setelah itu commit.
 - **Mencoba di komputer sendiri**: jalankan `python3 -m http.server` di folder ini, lalu buka http://localhost:8000. Membuka `index.html` langsung dengan klik ganda tidak bisa, karena browser memblokir pemuatan `data.json` dari file lokal.
 
 ## Tanda kunci
