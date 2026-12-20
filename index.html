@@ -8,44 +8,49 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#3a1424">
+<meta name="theme-color" content="#2d4359">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff7f5,#1b0c13);--card:light-dark(#ffffff,#2a141e);--ink:light-dark(#2b0d1b,#f7e8ee);--mute:light-dark(#7a5563,#c5a3b1);
---line:light-dark(#efd9df,#4a2534);--acc:light-dark(#c8235a,#ff6b98);--accbg:light-dark(#fde3ec,#4a1a2c);
---ok:light-dark(#11795a,#5fd6ab);--okbg:light-dark(#dcf5ea,#103b2d);--bad:light-dark(#b42318,#ff8a7a);--badbg:light-dark(#fde4e1,#4a1a16);
---warn:light-dark(#8a5300,#ffc46b);--warnbg:light-dark(#fff1d6,#3d2a0c);--band:light-dark(#2b0d1b,#120609);--bandink:#fff2f6}
+--bg:light-dark(#eef2f6,#111922);--card:light-dark(#ffffff,#1a2531);--ink:light-dark(#1c2a39,#e4ebf2);--mute:light-dark(#516274,#9fb0c2);
+--line:light-dark(#d3dde7,#2e3d4d);--acc:light-dark(#46698c,#93b3d1);--accbg:light-dark(#e0e9f2,#22374b);--onacc:light-dark(#ffffff,#0e1822);
+--acc2:light-dark(#6f8fae,#6f8fae);--soft:light-dark(#f6f9fb,#15202b);
+--ok:light-dark(#11795a,#5fd6ab);--okbg:light-dark(#dcf3ea,#123529);--bad:light-dark(#b42318,#ff8f80);--badbg:light-dark(#fbe3e0,#3d1d1f);
+--warn:light-dark(#855000,#ffc46b);--warnbg:light-dark(#fdf0d6,#372a12);--band:light-dark(#2d4359,#0b121a);--band2:light-dark(#46698c,#1d3044);--bandink:#f2f6fa;
+--shadow:light-dark(0 1px 2px rgba(28,42,57,.06),0 1px 2px rgba(0,0,0,.3));--shadow2:light-dark(0 10px 30px -12px rgba(45,67,89,.28),0 10px 30px -12px rgba(0,0,0,.6))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg) linear-gradient(180deg,var(--accbg),transparent 420px) no-repeat;min-height:100vh;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:var(--band);color:var(--bandink);padding:18px max(4vw,16px) 0}
+header{background:radial-gradient(120% 140% at 100% 0%,var(--band2) 0%,transparent 60%),var(--band);color:var(--bandink);padding:18px max(4vw,16px) 0}
 .hrow{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:auto}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
-.sub{color:#e9b9c9;font-size:15px}
+.sub{color:#c3d3e3;font-size:15px}
 nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto}
-nav a{flex:none;color:#f3cfdb;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
-nav a[aria-current]{background:var(--bg);color:var(--ink)}
+nav a{flex:none;color:#d3e0ec;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a[aria-current]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--acc2)}
 main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 60px}
 .view[hidden],[hidden]{display:none!important}
 .grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-aside{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow2);display:grid;gap:12px}
 @media(min-width:861px){aside{position:sticky;top:12px}}
 label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:4px}
-select,input[type=number],input[type=search]{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px}
+select,input[type=number],input[type=search],input[type=password]{min-height:44px;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 10px;font-size:16px}
 .chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:15px}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
-.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600;box-shadow:var(--shadow)}
+.btn:hover:not(:disabled){border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn.pri:hover:not(:disabled){filter:brightness(1.08)}
 .btn:disabled{opacity:.45;cursor:default}
 .count{font-size:14px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow2)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-size:13px}
 .tag{background:var(--accbg);color:var(--acc);border-radius:999px;padding:3px 10px;font-weight:700}
 .chip{border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
@@ -54,12 +59,13 @@ select,input[type=number],input[type=search]{min-height:44px;border:1px solid va
 .stem+img,.qimg{display:block;max-width:100%;max-height:380px;border-radius:12px;margin:0 0 14px;border:1px solid var(--line)}
 .noimg{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:8px 12px;margin-bottom:12px}
 .opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:48px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 12px;min-height:48px}
 .opt b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:14px}
-.opt:hover:not(:disabled){border-color:var(--acc)}
-.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff;border-color:var(--bad)}
-.opt.pick{border-color:var(--acc);background:var(--accbg)}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--card);box-shadow:var(--shadow2)}
+.opt:hover:not(:disabled) b{border-color:var(--acc);color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:var(--onacc);border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:var(--onacc);border-color:var(--bad)}
+.opt.pick{border-color:var(--acc);background:var(--accbg)}.opt.pick b{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .opt:disabled{cursor:default;color:inherit}
 .rev{margin-top:16px;display:grid;gap:10px}
 .box{border-radius:14px;padding:12px 14px;font-size:15px}
@@ -71,7 +77,7 @@ select,input[type=number],input[type=search]{min-height:44px;border:1px solid va
 .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:18px}
 .bar .grp{display:flex;gap:8px;flex-wrap:wrap}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
-.prog i{display:block;height:100%;background:var(--acc)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px}
 .trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:640px){.trow{grid-template-columns:minmax(0,1fr) auto}.trow .bars{grid-column:1/-1;grid-row:2}}
 .trow .nm{font-weight:700}
@@ -80,16 +86,17 @@ select,input[type=number],input[type=search]{min-height:44px;border:1px solid va
 .hb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .hb span{display:block;height:12px;border-radius:4px;background:var(--acc)}
 .hb span.p{background:var(--ok)}
-.plan{border:1px solid var(--line,#e6d6dc);border-radius:16px;padding:14px 16px;margin:6px 0 18px;max-width:75ch}
-.plan h3{margin:0 0 4px;font-size:17px}.plan p{margin:4px 0;font-size:15px}.plan .pbar{height:8px;border-radius:6px;background:rgba(127,127,127,.18);overflow:hidden;margin:8px 0 2px}.plan .pbar i{display:block;height:100%;background:#2f8f6b}
-.kpis{display:flex;flex-wrap:wrap;gap:12px 32px;margin:6px 0 18px}
+.plan{border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--card);box-shadow:var(--shadow2);border-radius:16px;padding:14px 16px;margin:6px 0 18px;max-width:75ch}
+.plan h3{margin:0 0 4px;font-size:17px}.plan p{margin:4px 0;font-size:15px}.plan .pbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 2px}.plan .pbar i{display:block;height:100%;background:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 18px}
 .kpi b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--ink)}
-.kpi{font-size:14px;color:var(--mute)}
+.kpi{font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{color:var(--acc)}
 h2{font-size:26px;line-height:1.1;margin:0 0 8px}
 p.lead{max-width:70ch;color:var(--mute);margin:0 0 14px}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px}
 .navgrid{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
-.navgrid button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.navgrid button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px}
 .navgrid button.ans{background:var(--accbg);border-color:var(--acc)}
 .navgrid button.cur{outline:2px solid var(--acc)}
 .navgrid button.okb{background:var(--okbg);border-color:var(--ok)}.navgrid button.badb{background:var(--badbg);border-color:var(--bad)}
@@ -101,17 +108,22 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 .gi{font-size:15px;color:var(--mute);border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:0 0 12px;white-space:pre-line}
 .box .ex{white-space:pre-line}
 .box.ex .qimg{margin:10px 0 0}
-.tf{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px}
+.tf{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:8px 12px}
 .tf>b{font-size:14px;color:var(--mute)}
 .tf .tfb{display:flex;gap:6px}
 .tf .tfb button{min-height:40px;min-width:64px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
-.tf .tfb button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tf .tfb button.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .tf.ok{border-color:var(--ok);background:var(--okbg)}.tf.bad{border-color:var(--bad);background:var(--badbg)}
 .tf small{display:block;font-weight:700;font-size:13px}
 .tf.ok small{color:var(--ok)}.tf.bad small{color:var(--bad)}
 .imgs:empty{display:none}
 .loadimg{font-size:14px;color:var(--mute);margin-bottom:12px}
-@media(prefers-reduced-motion:no-preference){.opt,.btn{transition:background .15s,border-color .15s}}
+.lock{display:grid;gap:14px;max-width:440px;margin:12px auto;text-align:left}
+.lock .lk{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--accbg);color:var(--acc)}
+.lock h2{margin:0}.lock p{margin:0}
+.lock .note{font-size:13px;color:var(--mute)}
+.trow:hover{background:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.opt,.btn,nav a{transition:background .15s,border-color .15s,box-shadow .15s,filter .15s}}
 </style>
 </head>
 <body>
@@ -150,7 +162,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 
 <section class="view" id="v-topik" hidden>
  <h2>Uroginekologi dan persalinan paling sering keluar di 2026</h2>
- <p class="lead">Batang merah: porsi topik dari semua soal empat sitting 2026 (Jan, Mei, Jul, Okt). Batang hijau: berapa persen soal topik itu sudah Anda jawab benar. Urutan ini dipakai untuk menyusun rencana belajar.</p>
+ <p class="lead">Batang biru: porsi topik dari semua soal empat sitting 2026 (Jan, Mei, Jul, Okt). Batang hijau: berapa persen soal topik itu sudah Anda jawab benar. Urutan ini dipakai untuk menyusun rencana belajar.</p>
  <div class="plan" id="plan"></div>
  <div class="kpis" id="kpis"></div>
  <div id="tlist"></div>
@@ -193,7 +205,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
    <li><b>Esai</b> (SAQ MRCOG Part 2, 50 soal): tulis jawaban Anda sendiri, buka jawaban yang disarankan, lalu nilai sendiri.</li>
   </ul>
   <p>Soal buku tidak masuk peta topik, target harian, maupun simulasi UNAS. Simulasi bisa memakai satu buku bila dipilih di <b>Sumber soal</b> pada tab Simulasi. Lima soal buku ternyata pernah keluar di UNAS; kartunya menampilkan label "Pernah keluar". Gambar buku dimuat per buku saat pertama kali dibutuhkan, jadi perlu internet sekali untuk tiap buku.</p>
-  <p>Soal dan gambar buku disimpan terenkripsi, jadi hanya bisa dibuka dengan password. Password diminta sekali lalu diingat di browser ini. Akses berakhir setelah 9 Januari 2027.</p>
+  <p>Soal dan gambar buku disimpan terenkripsi, jadi hanya bisa dibuka dengan password. Password diminta setiap kali halaman dibuka (termasuk setelah dimuat ulang atau tab ditutup) dan tidak disimpan di browser. Kembali ke soal UNAS lalu memilih buku lagi juga meminta password. Akses berakhir setelah 9 Januari 2027.</p>
   <p>Keterbatasan: Januari 2023 hanya terbaca 68 soal karena halaman awal file-nya tidak bernomor. Gambar hanya tersedia bila file sumbernya bisa diunduh; beberapa soal bergambar dari PDF tidak menyertakan gambarnya dan ditandai di kartu. Pemetaan topik dilakukan manual per soal (soal 2023–2025 tambahan dipetakan otomatis lalu dikoreksi), tetapi satu soal hanya masuk ke satu topik. Riwayat jawaban disimpan di browser ini saja.</p>
   <table><thead><tr><th>Sitting</th><th>Soal terbaca</th><th>Sudah pernah keluar di sitting sebelumnya</th></tr></thead><tbody id="sitTable"></tbody></table>
  </div>
@@ -212,7 +224,8 @@ let BK=null,BQ=[],BKP=null;const PACK={},PACKP={};
 const ENC={salt:'E87K10UeHr2HcAAlNJ7E+g==',iter:250000},EXP=Date.parse('2027-01-10T00:00:00+07:00'),PWK=SK+'.pw';
 let CKEY=null;
 const expired=()=>Date.now()>=EXP;
-if(expired()){try{localStorage.removeItem(PWK)}catch(e){}}
+// password tidak pernah disimpan: diminta lagi setiap kali halaman dibuka. Hapus sisa password dari versi lama.
+try{localStorage.removeItem(PWK)}catch(e){}
 async function deriveKey(pw){
  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:Uint8Array.from(atob(ENC.salt),c=>c.charCodeAt(0)),iterations:ENC.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -227,19 +240,20 @@ async function fetchEnc(name){
 async function unlock(pw){
  CKEY=await deriveKey(pw);BKP=null;
  try{await loadBooks()}catch(e){CKEY=null;throw e}
- try{localStorage.setItem(PWK,pw)}catch(e){}
 }
+const LOCKICON='<div class="lk" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>';
 function lockHTML(msg){
  if(expired())return '<div class="empty">Akses soal buku sudah berakhir setelah ujian 8–9 Januari 2027. Soal UNAS tetap bisa dipakai.</div>';
- return `<form id="pwForm" style="display:grid;gap:12px;max-width:420px;margin:20px auto"><h2 style="margin:0">Soal buku dikunci</h2><p class="lead" style="margin:0">Masukkan password untuk membuka soal dari buku. Akses berlaku sampai 9 Januari 2027.</p><label for="pwIn">Password<input type="password" id="pwIn" autocomplete="current-password" style="min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px"></label>${msg?`<div class="noimg">${esc(msg)}</div>`:''}<button class="btn pri" type="submit" id="pwBtn">Buka soal buku</button></form>`;
+ return `<form class="lock pwForm">${LOCKICON}<h2>Soal buku dilindungi hak cipta</h2><p class="lead">Masukkan password untuk membuka soal dari buku. Password diminta setiap kali halaman dibuka dan tidak disimpan di perangkat ini.</p><label>Password<input type="password" class="pwIn" autocomplete="off"></label>${msg?`<div class="noimg">${esc(msg)}</div>`:''}<button class="btn pri pwBtn" type="submit">Buka soal buku</button><div class="note">Akses berlaku sampai 9 Januari 2027.</div></form>`;
 }
-function showLock(msg){
- const c=$('#qcard');c.innerHTML=lockHTML(msg);$('#fCount').textContent='';
- const f=$('#pwForm');if(!f)return;$('#pwIn').focus();
- f.onsubmit=e=>{e.preventDefault();const pw=$('#pwIn').value;if(!pw)return;const b=$('#pwBtn');b.disabled=true;b.textContent='Membuka…';
-  unlock(pw).then(()=>filters()).catch(err=>showLock(err&&err.message==='net'?'Gagal mengunduh soal. Periksa koneksi lalu coba lagi.':'Password salah.'))};
+function showLock(msg,box,done){
+ const c=box||$('#qcard');c.innerHTML=lockHTML(msg);if(!box)$('#fCount').textContent='';
+ const f=c.querySelector('.pwForm');if(!f)return;const inp=f.querySelector('.pwIn');inp.focus();
+ f.onsubmit=e=>{e.preventDefault();const pw=inp.value;if(!pw)return;const b=f.querySelector('.pwBtn');b.disabled=true;b.textContent='Membuka…';
+  unlock(pw).then(()=>(done||filters)()).catch(err=>showLock(err&&err.message==='net'?'Gagal mengunduh soal. Periksa koneksi lalu coba lagi.':'Password salah.',box,done))};
 }
-async function autoKey(){try{const pw=localStorage.getItem(PWK);if(pw&&!expired()&&!CKEY)CKEY=await deriveKey(pw)}catch(e){}}
+// kunci lagi: soal buku perlu password lagi saat dibuka berikutnya
+function relock(){if(sim&&sim.qs[0]&&sim.qs[0].b)return;CKEY=null}
 function loadBooks(){
  if(BKP)return BKP;
  BKP=fetchEnc('buku').then(d=>{
@@ -342,9 +356,9 @@ function setSourceUI(src){
 }
 function filters(){
  const src=$('#fSrc').value;
- if(src&&(expired()||!CKEY)){BK=null;BQ=[];BKP=null;showLock('');return}
+ if(src&&(expired()||!CKEY)){showLock('');return}
  if(src&&!BK){$('#qcard').innerHTML='<div class="empty">Membuka bank soal buku…</div>';
-  loadBooks().then(()=>{setSourceUI(src);restoreF(true);filters()}).catch(e=>{if(e&&e.message==='net'){$('#qcard').innerHTML='<div class="empty">Bank soal buku gagal dimuat. Periksa koneksi lalu pilih sumbernya lagi.</div>'}else{CKEY=null;try{localStorage.removeItem(PWK)}catch(_){}showLock('Password tersimpan sudah tidak berlaku. Masukkan lagi.')}});return}
+  loadBooks().then(()=>{setSourceUI(src);restoreF(true);filters()}).catch(e=>{if(e&&e.message==='net'){$('#qcard').innerHTML='<div class="empty">Bank soal buku gagal dimuat. Periksa koneksi lalu pilih sumbernya lagi.</div>'}else{CKEY=null;showLock('Password salah.')}});return}
  const t=$('#fTopic').value,s=$('#fSit').value,k=$('#fKey').value,stt=$('#fStat').value,hy=$('#fHy').checked,qq=$('#fSearch').value.trim().toLowerCase(),ch=$('#fCh').value;
  let l=srcPool(src).filter(q=>(!t||q.t===t)
   &&(src?(!ch||src==='buku'||String(q.c)===ch):(!s||(s==='@ujian'?!isBank(q):s==='@bank'?isBank(q):q.sit.includes(s)))&&(!hy||q.f>=3)&&(!k||(k==='var'?!!q.pk:q.kt===k)))
@@ -450,7 +464,7 @@ function pickSim(n,inc,src){
 }
 function startSim(){
  const src=$('#sSrc').value;
- if(src&&(expired()||!CKEY)){$('#simHist').innerHTML='<div class="noimg">'+(expired()?'Akses soal buku sudah berakhir.':'Buka soal buku dulu: di tab Latihan, pilih salah satu buku di Sumber soal lalu masukkan password.')+'</div>';return}
+ if(src&&(expired()||!CKEY)){if(expired())$('#simHist').innerHTML='<div class="noimg">Akses soal buku sudah berakhir.</div>';else showLock('',$('#simHist'),()=>{renderHist();startSim()});return}
  if(src&&!BK){const b=$('#sStart');b.disabled=true;b.textContent='Memuat…';loadBooks().then(()=>{b.disabled=false;b.textContent='Mulai simulasi';startSim()}).catch(()=>{b.disabled=false;b.textContent='Mulai simulasi'});return}
  const n=Math.max(10,Math.min(200,+$('#sN').value||100)),m=Math.max(5,Math.min(300,+$('#sMin').value||120));
  sim={qs:pickSim(n,$('#sInf').checked,src),ch:{},pos:0,end:Date.now()+m*60000,min:m};
@@ -513,7 +527,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 
-Promise.all([fetch('data.json').then(r=>r.json()),autoKey()]).then(([d])=>{
+fetch('data.json').then(r=>r.json()).then(d=>{
  DB=d;Q=d.q;TOP=d.topics;IMG=d.img;
  const nb=BOOKS.reduce((a,b)=>a+b[2],0);
  $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa + Kompilasi + bank POGI/INACOG, ditambah ${nb.toLocaleString('id-ID')} soal dari 6 buku`;
@@ -524,11 +538,14 @@ Promise.all([fetch('data.json').then(r=>r.json()),autoKey()]).then(([d])=>{
  $('#fSit').innerHTML='<option value="">Semua sitting</option><option value="@ujian">Hanya soal ujian (tanpa bank POGI/INACOG)</option><option value="@bank">Hanya bank POGI & INACOG</option>'+sits.map(s=>`<option>${esc(s)}</option>`).join('');
  $('#sitTable').innerHTML=Object.entries(d.sittings).map(([s,[n,r]])=>`<tr><td>${esc(s)}</td><td>${n}</td><td>${s==='UNAS Jan 2023'?'(sitting paling awal di bank ini)':r+' ('+Math.round(r/n*100)+'%)'}</td></tr>`).join('');
  restoreF(false);
- $('#fSrc').addEventListener('change',()=>{const v=$('#fSrc').value;$('#fTopic').value='';$('#fCh').value='';if(!v||BK)setSourceUI(v);if(BK||!v){$('#fTopic').value='';$('#fCh').value=''}filters()});
+ $('#fSrc').addEventListener('change',()=>{const v=$('#fSrc').value;if(!v)relock();$('#fTopic').value='';$('#fCh').value='';if(!v||BK)setSourceUI(v);if(BK||!v){$('#fTopic').value='';$('#fCh').value=''}filters()});
  ['#fTopic','#fSit','#fKey','#fStat','#fHy','#fShuf','#fCh'].forEach(s=>$(s).addEventListener('change',filters));
  $('#fFlash').addEventListener('change',renderQ);
  let tm;$('#fSearch').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(filters,250)});
  $('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(b.dataset.c){st.ans={};save();b.textContent='Hapus riwayat jawaban';delete b.dataset.c;filters();renderTopics()}else{b.dataset.c=1;b.textContent='Klik sekali lagi untuk menghapus'}};
+ $('#sSrc').addEventListener('change',()=>{if(!$('#sSrc').value)renderHist()});
+ // halaman dibuka lagi dari riwayat browser (tombol kembali): minta password lagi
+ window.addEventListener('pageshow',e=>{if(e.persisted){relock();if($('#fSrc').value)filters()}});
  $('#sStart').onclick=startSim;$('#sSubmit').onclick=submitSim;
  renderHist();filters();route();
 }).catch(e=>{$('#qcard').innerHTML='<div class="empty">Bank soal gagal dimuat. Muat ulang halaman.</div>';$('#hsub').textContent=''});

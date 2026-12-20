@@ -2,7 +2,7 @@
 
 Bank latihan soal pilihan ganda untuk CBT UNAS PPDS Obstetri dan Ginekologi. Isinya 755 soal unik: 503 soal ujian dari 15 sitting UNAS (Januari 2023 sampai Oktober 2026), Kumpulan Bajawa 2025–2026, dan file KOMPILASI UNAS ALL, ditambah 247 soal dari bank latihan POGI dan INACOG serta 5 contoh soal (contoh.docx). Sebanyak 67 soal menampilkan gambarnya.
 
-Sejak 20 Desember 2026 ada tambahan 6.712 soal latihan dari 6 buku (Lange Q&A, Blueprints, Williams Study Guide ed. 23 dan 25, MRCOG Part 1 dan Part 2) dengan 866 gambar. Pilih bukunya di filter **Sumber soal**. Soal buku disimpan terenkripsi dan hanya terbuka dengan password; aksesnya berakhir setelah 9 Januari 2027. Soal buku tidak masuk peta topik, target harian, dan simulasi UNAS.
+Sejak 20 Desember 2026 ada tambahan 6.712 soal latihan dari 6 buku (Lange Q&A, Blueprints, Williams Study Guide ed. 23 dan 25, MRCOG Part 1 dan Part 2) dengan 866 gambar. Pilih bukunya di filter **Sumber soal**. Soal buku disimpan terenkripsi dan hanya terbuka dengan password, yang diminta setiap kali halaman dibuka dan tidak disimpan di browser; aksesnya berakhir setelah 9 Januari 2027. Soal buku tidak masuk peta topik, target harian, dan simulasi UNAS.
 
 Fiturnya:
 - latihan per topik dan sitting, dengan mode flashcard;
@@ -63,7 +63,7 @@ Lihat [UPDATE.md](UPDATE.md).
   - Riwayat di HP dan laptop juga terpisah.
 - **Mode offline**: setelah situs dibuka sekali dengan internet, halaman dan soal tetap bisa dibuka tanpa koneksi.
   - Di HP, pilih **Add to Home Screen** supaya terbuka seperti aplikasi.
-- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v6'` pada `sw.js`, misalnya menjadi `v7`, supaya browser mengambil versi baru. Setelah itu commit.
+- **Memperbarui soal**: ganti `data.json` (dan `index.html` bila perlu), lalu naikkan angka di baris `const CACHE = 'cbt-obgin-v7'` pada `sw.js`, misalnya menjadi `v8`, supaya browser mengambil versi baru. Setelah itu commit.
 - **Mencoba di komputer sendiri**: jalankan `python3 -m http.server` di folder ini, lalu buka http://localhost:8000. Membuka `index.html` langsung dengan klik ganda tidak bisa, karena browser memblokir pemuatan `data.json` dari file lokal.
 
 ## Tanda kunci
