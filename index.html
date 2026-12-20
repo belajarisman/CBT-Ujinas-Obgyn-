@@ -193,6 +193,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
    <li><b>Esai</b> (SAQ MRCOG Part 2, 50 soal): tulis jawaban Anda sendiri, buka jawaban yang disarankan, lalu nilai sendiri.</li>
   </ul>
   <p>Soal buku tidak masuk peta topik, target harian, maupun simulasi UNAS. Simulasi bisa memakai satu buku bila dipilih di <b>Sumber soal</b> pada tab Simulasi. Lima soal buku ternyata pernah keluar di UNAS; kartunya menampilkan label "Pernah keluar". Gambar buku dimuat per buku saat pertama kali dibutuhkan, jadi perlu internet sekali untuk tiap buku.</p>
+  <p>Soal dan gambar buku disimpan terenkripsi, jadi hanya bisa dibuka dengan password. Password diminta sekali lalu diingat di browser ini. Akses berakhir setelah 9 Januari 2027.</p>
   <p>Keterbatasan: Januari 2023 hanya terbaca 68 soal karena halaman awal file-nya tidak bernomor. Gambar hanya tersedia bila file sumbernya bisa diunduh; beberapa soal bergambar dari PDF tidak menyertakan gambarnya dan ditandai di kartu. Pemetaan topik dilakukan manual per soal (soal 2023–2025 tambahan dipetakan otomatis lalu dikoreksi), tetapi satu soal hanya masuk ke satu topik. Riwayat jawaban disimpan di browser ini saja.</p>
   <table><thead><tr><th>Sitting</th><th>Soal terbaca</th><th>Sudah pernah keluar di sitting sebelumnya</th></tr></thead><tbody id="sitTable"></tbody></table>
  </div>
@@ -207,9 +208,41 @@ const SK='cbtobgin.v1';
 let DB=null,Q=[],TOP={},IMG={};
 // bank buku (Lange, Blueprints, Williams 23/25, MRCOG 1/2): dimuat saat dipilih
 let BK=null,BQ=[],BKP=null;const PACK={},PACKP={};
+// soal buku terenkripsi (AES-GCM, kunci dari password lewat PBKDF2); akses berakhir setelah 9 Januari 2027 WIB
+const ENC={salt:'E87K10UeHr2HcAAlNJ7E+g==',iter:250000},EXP=Date.parse('2027-01-10T00:00:00+07:00'),PWK=SK+'.pw';
+let CKEY=null;
+const expired=()=>Date.now()>=EXP;
+if(expired()){try{localStorage.removeItem(PWK)}catch(e){}}
+async function deriveKey(pw){
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:Uint8Array.from(atob(ENC.salt),c=>c.charCodeAt(0)),iterations:ENC.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+async function fetchEnc(name){
+ if(!CKEY||expired())throw new Error('nokey');
+ const r=await fetch(name+'.bin');if(!r.ok)throw new Error('net');
+ const u=new Uint8Array(await r.arrayBuffer());
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},CKEY,u.slice(12));
+ return new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+async function unlock(pw){
+ CKEY=await deriveKey(pw);BKP=null;
+ try{await loadBooks()}catch(e){CKEY=null;throw e}
+ try{localStorage.setItem(PWK,pw)}catch(e){}
+}
+function lockHTML(msg){
+ if(expired())return '<div class="empty">Akses soal buku sudah berakhir setelah ujian 8–9 Januari 2027. Soal UNAS tetap bisa dipakai.</div>';
+ return `<form id="pwForm" style="display:grid;gap:12px;max-width:420px;margin:20px auto"><h2 style="margin:0">Soal buku dikunci</h2><p class="lead" style="margin:0">Masukkan password untuk membuka soal dari buku. Akses berlaku sampai 9 Januari 2027.</p><label for="pwIn">Password<input type="password" id="pwIn" autocomplete="current-password" style="min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px"></label>${msg?`<div class="noimg">${esc(msg)}</div>`:''}<button class="btn pri" type="submit" id="pwBtn">Buka soal buku</button></form>`;
+}
+function showLock(msg){
+ const c=$('#qcard');c.innerHTML=lockHTML(msg);$('#fCount').textContent='';
+ const f=$('#pwForm');if(!f)return;$('#pwIn').focus();
+ f.onsubmit=e=>{e.preventDefault();const pw=$('#pwIn').value;if(!pw)return;const b=$('#pwBtn');b.disabled=true;b.textContent='Membuka…';
+  unlock(pw).then(()=>filters()).catch(err=>showLock(err&&err.message==='net'?'Gagal mengunduh soal. Periksa koneksi lalu coba lagi.':'Password salah.'))};
+}
+async function autoKey(){try{const pw=localStorage.getItem(PWK);if(pw&&!expired()&&!CKEY)CKEY=await deriveKey(pw)}catch(e){}}
 function loadBooks(){
  if(BKP)return BKP;
- BKP=fetch('buku.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ BKP=fetchEnc('buku').then(d=>{
   BK=d.banks;BQ=d.q;
   BQ.forEach(q=>{q.k=q.i;q.s=(q.x?q.x+'\n\n':'')+q.q;q.tf=q.f;q.sit=[];q.f=0;q.kt='book';q.img=[]});
   return d}).catch(e=>{BKP=null;throw e});
@@ -217,7 +250,7 @@ function loadBooks(){
 }
 function loadPack(b){
  if(PACK[b])return Promise.resolve(PACK[b]);
- if(!PACKP[b])PACKP[b]=fetch('img-'+b+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>PACK[b]=m).catch(e=>{delete PACKP[b];throw e});
+ if(!PACKP[b])PACKP[b]=fetchEnc('img-'+b).then(m=>PACK[b]=m).catch(e=>{delete PACKP[b];throw e});
  return PACKP[b];
 }
 function bookImgs(q,ids){
@@ -309,8 +342,9 @@ function setSourceUI(src){
 }
 function filters(){
  const src=$('#fSrc').value;
- if(src&&!BK){$('#qcard').innerHTML='<div class="empty">Memuat bank soal buku…</div>';
-  loadBooks().then(()=>{setSourceUI(src);restoreF(true);filters()}).catch(()=>{$('#qcard').innerHTML='<div class="empty">Bank soal buku gagal dimuat. Periksa koneksi lalu pilih sumbernya lagi.</div>'});return}
+ if(src&&(expired()||!CKEY)){BK=null;BQ=[];BKP=null;showLock('');return}
+ if(src&&!BK){$('#qcard').innerHTML='<div class="empty">Membuka bank soal buku…</div>';
+  loadBooks().then(()=>{setSourceUI(src);restoreF(true);filters()}).catch(e=>{if(e&&e.message==='net'){$('#qcard').innerHTML='<div class="empty">Bank soal buku gagal dimuat. Periksa koneksi lalu pilih sumbernya lagi.</div>'}else{CKEY=null;try{localStorage.removeItem(PWK)}catch(_){}showLock('Password tersimpan sudah tidak berlaku. Masukkan lagi.')}});return}
  const t=$('#fTopic').value,s=$('#fSit').value,k=$('#fKey').value,stt=$('#fStat').value,hy=$('#fHy').checked,qq=$('#fSearch').value.trim().toLowerCase(),ch=$('#fCh').value;
  let l=srcPool(src).filter(q=>(!t||q.t===t)
   &&(src?(!ch||src==='buku'||String(q.c)===ch):(!s||(s==='@ujian'?!isBank(q):s==='@bank'?isBank(q):q.sit.includes(s)))&&(!hy||q.f>=3)&&(!k||(k==='var'?!!q.pk:q.kt===k)))
@@ -416,6 +450,7 @@ function pickSim(n,inc,src){
 }
 function startSim(){
  const src=$('#sSrc').value;
+ if(src&&(expired()||!CKEY)){$('#simHist').innerHTML='<div class="noimg">'+(expired()?'Akses soal buku sudah berakhir.':'Buka soal buku dulu: di tab Latihan, pilih salah satu buku di Sumber soal lalu masukkan password.')+'</div>';return}
  if(src&&!BK){const b=$('#sStart');b.disabled=true;b.textContent='Memuat…';loadBooks().then(()=>{b.disabled=false;b.textContent='Mulai simulasi';startSim()}).catch(()=>{b.disabled=false;b.textContent='Mulai simulasi'});return}
  const n=Math.max(10,Math.min(200,+$('#sN').value||100)),m=Math.max(5,Math.min(300,+$('#sMin').value||120));
  sim={qs:pickSim(n,$('#sInf').checked,src),ch:{},pos:0,end:Date.now()+m*60000,min:m};
@@ -478,7 +513,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 
-fetch('data.json').then(r=>r.json()).then(d=>{
+Promise.all([fetch('data.json').then(r=>r.json()),autoKey()]).then(([d])=>{
  DB=d;Q=d.q;TOP=d.topics;IMG=d.img;
  const nb=BOOKS.reduce((a,b)=>a+b[2],0);
  $('#hsub').textContent=`${Q.length} soal unik dari 15 sitting UNAS (Jan 2023–Okt 2026) + Kumpulan Bajawa + Kompilasi + bank POGI/INACOG, ditambah ${nb.toLocaleString('id-ID')} soal dari 6 buku`;
